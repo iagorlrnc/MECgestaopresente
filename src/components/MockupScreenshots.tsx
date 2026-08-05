@@ -1,0 +1,113 @@
+import React, { useState } from 'react';
+import { SLIDE_IMAGES } from '../assets/slideImages';
+import { ZoomIn, X, Maximize2 } from 'lucide-react';
+
+interface Props {
+  type?: string;
+  slideNumber?: number;
+  secondarySlideNumber?: number;
+}
+
+const TYPE_TO_SLIDE: Record<string, number> = {
+  hero_avamec: 3,
+  course_info_inscrever: 4,
+  modal_acessar_gov: 5,
+  gov_cpf: 6,
+  gov_2fa: 7,
+  gov_app_code: 8,
+  autorizacao_dados: 9,
+  alterar_perfil: 11,
+  politica_privacidade: 12,
+  home_avamec: 15,
+  selecao_turma: 17,
+  sucesso_inscricao: 18,
+  botao_acessar: 19,
+  boas_vindas: 20,
+  iniciar_curso: 21,
+  aviso_certificado: 22,
+};
+
+export const MockupScreenshots: React.FC<Props> = ({ type, slideNumber, secondarySlideNumber }) => {
+  const [activeModalImg, setActiveModalImg] = useState<string | null>(null);
+
+  const mainSlideId = slideNumber || (type ? TYPE_TO_SLIDE[type] : 1) || 1;
+  const primaryImgSrc = SLIDE_IMAGES[mainSlideId];
+  const secondaryImgSrc = secondarySlideNumber ? SLIDE_IMAGES[secondarySlideNumber] : null;
+
+  return (
+    <div className="space-y-4">
+      {secondaryImgSrc && (
+        <div className="bg-white rounded-2xl p-2 shadow-md border border-slate-200 text-left overflow-hidden">
+          <div className="flex items-center justify-between text-[11px] font-bold text-slate-500 px-3 py-1.5 border-b border-slate-100">
+            <span>SLIDE ANTERIOR ({secondarySlideNumber}.png)</span>
+            <span className="text-[#004d80]">Contexto da Etapa</span>
+          </div>
+          <div 
+            onClick={() => setActiveModalImg(secondaryImgSrc)}
+            className="relative group cursor-pointer overflow-hidden rounded-xl bg-slate-100 mt-2"
+          >
+            <img 
+              src={secondaryImgSrc} 
+              alt={`Slide ${secondarySlideNumber}`}
+              className="w-full h-auto object-cover rounded-xl transition-transform duration-300 group-hover:scale-[1.02]" 
+            />
+            <div className="absolute inset-0 bg-[#004d80]/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white font-bold text-xs gap-1.5">
+              <ZoomIn className="w-5 h-5" /> Ampliar Slide
+            </div>
+          </div>
+        </div>
+      )}
+
+      <div className="bg-white rounded-2xl p-2.5 shadow-lg border border-slate-200 text-left overflow-hidden relative">
+        <div className="flex items-center justify-between text-xs font-extrabold text-slate-700 px-3 py-2 border-b border-slate-100">
+          <div className="flex items-center gap-2">
+            <span className="w-2.5 h-2.5 bg-red-600 rounded-full animate-ping"></span>
+            <span className="text-[#004d80]">SLIDE {mainSlideId} DA APRESENTAÇÃO</span>
+          </div>
+          <button 
+            onClick={() => setActiveModalImg(primaryImgSrc)}
+            className="flex items-center gap-1 text-[11px] text-[#004d80] hover:underline font-bold bg-[#f0f7fc] px-2.5 py-1 rounded-lg border border-[#b3d7f0]"
+          >
+            <Maximize2 className="w-3.5 h-3.5" /> Ampliar Imagem
+          </button>
+        </div>
+
+        <div 
+          onClick={() => setActiveModalImg(primaryImgSrc)}
+          className="relative group cursor-pointer overflow-hidden rounded-xl bg-slate-50 mt-2 border border-slate-100"
+        >
+          <img 
+            src={primaryImgSrc} 
+            alt={`Slide ${mainSlideId}`}
+            className="w-full h-auto object-contain rounded-xl shadow-inner transition-transform duration-300 group-hover:scale-[1.01]" 
+          />
+          <div className="absolute inset-0 bg-[#004d80]/25 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white font-black text-sm gap-2 backdrop-blur-[2px]">
+            <ZoomIn className="w-6 h-6" /> Clique para Zoom em Alta Definição
+          </div>
+        </div>
+      </div>
+
+      {activeModalImg && (
+        <div 
+          onClick={() => setActiveModalImg(null)}
+          className="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4 cursor-zoom-out animate-fadeIn"
+        >
+          <div className="relative max-w-6xl max-h-[92vh] overflow-hidden rounded-2xl border-2 border-white/20 shadow-2xl bg-black">
+            <button
+              onClick={() => setActiveModalImg(null)}
+              className="absolute top-4 right-4 z-50 bg-black/70 hover:bg-red-600 text-white p-2.5 rounded-full shadow-lg transition-colors"
+              title="Fechar (ESC)"
+            >
+              <X className="w-6 h-6" />
+            </button>
+            <img 
+              src={activeModalImg} 
+              alt="Slide Ampliado"
+              className="w-full h-auto max-h-[88vh] object-contain mx-auto rounded-xl" 
+            />
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
