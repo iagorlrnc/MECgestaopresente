@@ -10,7 +10,6 @@ export interface StepItem {
   details?: string[];
   alert?: string;
   slideNumber: number;
-  secondarySlideNumber?: number;
   imageType: string;
 }
 
@@ -23,218 +22,273 @@ export const STEPS_DATA: StepItem[] = [
   {
     id: 1,
     section: 'cadastro',
-    sectionTitle: 'Parte 1: Cadastro na Plataforma AVAMEC',
-    title: 'Link de Acesso ao Curso',
-    description: 'Acesse o portal AVAMEC através do link direto oficial do curso Trilha Formativa MEC Gestão Presente.',
-    linkUrl: COURSE_URL,
-    actionText: 'Abrir Link do Curso',
-    details: [
-      'Utilize um navegador atualizado (Chrome, Edge ou Firefox).',
-      'Caso não esteja logado, você será direcionado para a página de apresentação do curso.'
-    ],
-    slideNumber: 3,
-    imageType: 'hero_avamec'
+    sectionTitle: 'Parte 1: Cadastro no AVAMEC',
+    title: 'Como Cadastrar na Plataforma AVAMEC?',
+    description: 'Siga as etapas a seguir para realizar o seu cadastro inicial na plataforma AVAMEC e preparar sua conta para a matrícula no curso.',
+    slideNumber: 2,
+    imageType: 'slide_2'
   },
   {
     id: 2,
     section: 'cadastro',
-    sectionTitle: 'Parte 1: Cadastro na Plataforma AVAMEC',
-    title: 'Iniciar Inscrição na Página do Curso',
-    description: 'Na página de Informações do Curso "Trilha Formativa MEC Gestão Presente - Parte 1", clique no botão destacado "Inscrever".',
+    sectionTitle: 'Parte 1: Cadastro no AVAMEC',
+    title: 'Link de Acesso ao Curso',
+    description: 'Acesse o portal oficial do AVAMEC utilizando o link direto exclusivo do curso Trilha Formativa MEC Gestão Presente.',
+    linkUrl: COURSE_URL,
+    actionText: 'Abrir Link do Curso',
     details: [
-      'Localize o card lateral direito da página.',
-      'Clique no botão azul "Inscrever" para iniciar a identificação do usuário.'
+      'Utilize um navegador recomendado (Chrome, Edge ou Firefox).',
+      'Você será direcionado para a página oficial com informações detalhadas da formação.'
     ],
-    slideNumber: 4,
-    imageType: 'course_info_inscrever'
+    slideNumber: 3,
+    imageType: 'slide_3'
   },
   {
     id: 3,
     section: 'cadastro',
-    sectionTitle: 'Parte 1: Cadastro na Plataforma AVAMEC',
-    title: 'Acessar com a Conta GOV.BR',
-    description: 'No modal de login que aparecerá na tela, selecione a opção "Entrar com GOV.BR".',
+    sectionTitle: 'Parte 1: Cadastro no AVAMEC',
+    title: 'Iniciar Inscrição no Curso',
+    description: 'Na página de Informações do Curso "Trilha Formativa MEC Gestão Presente - Parte 1", clique no botão destacado "Inscrever".',
     details: [
-      'Você também pode entrar com e-mail/CPF e senha caso já possua conta AVAMEC direta.',
-      'O login via GOV.BR garante a validação rápida dos dados do servidor.'
+      'Localize o card lateral direito da página.',
+      'Clique no botão azul "Inscrever" (indicado pelo destaque em vermelho).'
     ],
-    slideNumber: 5,
-    imageType: 'modal_acessar_gov'
+    slideNumber: 4,
+    imageType: 'slide_4'
   },
   {
     id: 4,
     section: 'cadastro',
-    sectionTitle: 'Parte 1: Cadastro na Plataforma AVAMEC',
-    title: 'Identificação no GOV.BR (Informe seu CPF)',
-    description: 'Na página do gov.br, digite o seu CPF no campo indicado e clique no botão "Continuar".',
+    sectionTitle: 'Parte 1: Cadastro no AVAMEC',
+    title: 'Modal de Acesso (Login com GOV.BR)',
+    description: 'Na janela pop-up "Acessar", selecione a opção "Entrar com GOV.BR" para autenticar seus dados oficiais.',
     details: [
-      'Insira apenas os números do seu CPF.',
-      'Certifique-se de que a conta gov.br está ativa.'
+      'A autenticação via GOV.BR garante a validação rápida dos seus dados de servidor.',
+      'Você também pode usar seu e-mail/CPF e senha caso já possua cadastro direto no AVAMEC.'
     ],
-    slideNumber: 6,
-    imageType: 'gov_cpf'
+    slideNumber: 5,
+    imageType: 'slide_5'
   },
   {
     id: 5,
     section: 'cadastro',
-    sectionTitle: 'Parte 1: Cadastro na Plataforma AVAMEC',
-    title: 'Verificação em Duas Etapas (Se ativada)',
-    description: 'Se sua conta tiver a segurança de duas etapas habilitada, informe o código de verificação temporário.',
+    sectionTitle: 'Parte 1: Cadastro no AVAMEC',
+    title: 'Identificação no GOV.BR (CPF)',
+    description: 'Na tela de acesso do portal gov.br, digite seu número de CPF no campo destacado e clique no botão "Continuar".',
     details: [
-      'Abra o aplicativo gov.br no seu smartphone.',
-      'Toque na opção "Gerar código de acesso".',
-      'Insira o código de 6 dígitos gerado e clique em "Confirmar".'
+      'Insira apenas os números do seu CPF sem pontos nem hífen.',
+      'Certifique-se de estar usando uma conta gov.br válida (Nível Bronze, Prata ou Ouro).'
     ],
-    slideNumber: 7,
-    imageType: 'gov_2fa'
+    slideNumber: 6,
+    imageType: 'slide_6'
   },
   {
     id: 6,
     section: 'cadastro',
-    sectionTitle: 'Parte 1: Cadastro na Plataforma AVAMEC',
-    title: 'Gerar Código no Dispositivo Móvel',
-    description: 'Abra o app gov.br no celular para copiar o código de acesso e colar no navegador.',
+    sectionTitle: 'Parte 1: Cadastro no AVAMEC',
+    title: 'Verificação em Duas Etapas (2FA)',
+    description: 'Se a verificação em duas etapas estiver habilitada em sua conta gov.br, insira o código temporário de 6 dígitos enviado ou gerado no app.',
     details: [
-      'O código é temporário e expira após alguns minutos.',
-      'Cole na tela anterior do navegador para prosseguir.'
+      'Consulte a tela do seu aplicativo gov.br no smartphone para obter o código.',
+      'Digite o código e clique em "Confirmar".'
     ],
-    slideNumber: 8,
-    imageType: 'gov_app_code'
+    slideNumber: 7,
+    imageType: 'slide_7'
   },
   {
     id: 7,
     section: 'cadastro',
-    sectionTitle: 'Parte 1: Cadastro na Plataforma AVAMEC',
-    title: 'Autorizar Compartilhamento de Dados',
-    description: 'Na tela de autorização do GOV.BR para o serviço AVAMEC, clique no botão "Autorizar".',
+    sectionTitle: 'Parte 1: Cadastro no AVAMEC',
+    title: 'Gerar Código de Acesso no Aplicativo Celular',
+    description: 'Abra o aplicativo gov.br no celular, acesse a opção "Gerar código de acesso", copie os 6 dígitos e cole na tela anterior do navegador.',
     details: [
-      'Serão compartilhados dados como CPF, Nome, E-mail e Telefone para fins de cadastro.',
-      'O compartilhamento é seguro e regulado pela LGPD.'
+      'O código gerado é temporário e válido por alguns minutos.',
+      'Essa etapa garante a segurança máxima da sua conta institucional.'
     ],
-    slideNumber: 9,
-    imageType: 'autorizacao_dados'
+    slideNumber: 8,
+    imageType: 'slide_8'
   },
   {
     id: 8,
     section: 'cadastro',
-    sectionTitle: 'Parte 1: Cadastro na Plataforma AVAMEC',
-    title: 'Preenchimento dos Dados Pessoais',
-    description: 'Você será direcionado para a tela "Alterar perfil". Complete as informações obrigatórias solicitadas.',
+    sectionTitle: 'Parte 1: Cadastro no AVAMEC',
+    title: 'Autorização de Compartilhamento de Dados Pessoais',
+    description: 'Na tela de permissões do GOV.BR para o serviço AVAMEC, clique no botão azul "Autorizar".',
     details: [
-      'Verifique se o seu Nome Completo e CPF estão corretos.',
-      'Preencha todos os campos com asterisco (*).'
+      'Serão compartilhados dados como Nome, CPF, Foto e E-mail para criação do perfil.',
+      'O processo atende a todas as exigências de privacidade da LGPD.'
     ],
-    alert: 'Atenção: Todos os dados devem ser preenchidos corretamente para garantir a emissão correta do seu certificado.',
-    slideNumber: 11,
-    secondarySlideNumber: 10,
-    imageType: 'alterar_perfil'
+    slideNumber: 9,
+    imageType: 'slide_9'
   },
   {
     id: 9,
     section: 'cadastro',
-    sectionTitle: 'Parte 1: Cadastro na Plataforma AVAMEC',
-    title: 'Aceite da Política de Privacidade e Salvar',
-    description: 'Role até o final da página de perfil, marque a caixa "Li e estou de acordo com a Política de privacidade" e clique em "ALTERAR".',
-    details: [
-      'Marque também as caixas de comunicação desejadas.',
-      'O botão azul "ALTERAR" salvará as informações e concluirá seu cadastro.'
-    ],
-    slideNumber: 12,
-    secondarySlideNumber: 13,
-    imageType: 'politica_privacidade'
+    sectionTitle: 'Parte 1: Cadastro no AVAMEC',
+    title: 'Orientações para Preenchimento dos Dados',
+    description: 'A próxima etapa deve ser preenchida corretamente com seus dados pessoais para finalizar o cadastro na plataforma.',
+    alert: 'Atenção: A precisão dos seus dados de perfil é fundamental para a emissão correta do seu certificado ao fim da formação.',
+    slideNumber: 10,
+    imageType: 'slide_10'
   },
-
   {
     id: 10,
-    section: 'matricula',
-    sectionTitle: 'Parte 2: Matrícula no Curso de Formação',
-    title: 'Reacessar o Link do Curso',
-    description: 'Com o cadastro finalizado, acesse novamente o link do curso Trilha Formativa MEC Gestão Presente.',
-    linkUrl: COURSE_URL,
-    actionText: 'Abrir Link do Curso',
+    section: 'cadastro',
+    sectionTitle: 'Parte 1: Cadastro no AVAMEC',
+    title: 'Preenchimento e Atualização de Perfil',
+    description: 'Na tela "Alterar perfil", preencha e confirme todas as informações pessoais obrigatórias sinalizadas com asterisco (*).',
     details: [
-      'Certifique-se de que seu nome aparece no canto superior direito do AVAMEC (logado).',
-      'Acesse o link do curso para efetuar a matrícula.'
+      'Confira a grafia correta do seu Nome Completo e número de CPF.',
+      'Mantenha seus contatos de e-mail e telefone atualizados.'
     ],
-    slideNumber: 15,
-    secondarySlideNumber: 14,
-    imageType: 'home_avamec'
+    slideNumber: 11,
+    imageType: 'slide_11'
   },
   {
     id: 11,
-    section: 'matricula',
-    sectionTitle: 'Parte 2: Matrícula no Curso de Formação',
-    title: 'Clicar no Botão "Inscrever"',
-    description: 'Na página de detalhes do curso, clique novamente no botão "Inscrever" para abrir o seletor de turmas.',
+    section: 'cadastro',
+    sectionTitle: 'Parte 1: Cadastro no AVAMEC',
+    title: 'Aceite da Política de Privacidade e Salvar Perfil',
+    description: 'Marque obrigatoriamente a opção "Li e estou de acordo com a Política de privacidade" e clique no botão azul "ALTERAR" para salvar seus dados.',
     details: [
-      'Agora que você está logado, o sistema abrirá a escolha de turma.'
+      'Marque também os aceites de notificação desejados (SMS, e-mail).',
+      'O clique em "ALTERAR" conclui e salva suas informações cadastrais no AVAMEC.'
     ],
-    slideNumber: 16,
-    imageType: 'course_info_inscrever'
+    slideNumber: 12,
+    imageType: 'slide_12'
   },
   {
     id: 12,
-    section: 'matricula',
-    sectionTitle: 'Parte 2: Matrícula no Curso de Formação',
-    title: 'Selecionar a Turma e Confirmar Inscrição',
-    description: 'No modal "Realizar inscrição no curso", selecione uma turma com vagas disponíveis (ex: turma 1 001) e clique em "Confirmar inscrição".',
+    section: 'cadastro',
+    sectionTitle: 'Parte 1: Cadastro no AVAMEC',
+    title: 'Página Inicial da AVAMEC (Cadastro Concluído)',
+    description: 'Após salvar o perfil, você será direcionado para a página inicial da Plataforma AVAMEC. Seu cadastro foi concluído com sucesso!',
     details: [
-      'Escolha qualquer turma que possua vagas disponíveis.',
-      'Clique em "Confirmar inscrição" para garantir a vaga.'
+      'Observe que o seu nome agora aparece como usuário logado na plataforma.',
+      'Você já pode prosseguir para a etapa de matrícula na turma do curso.'
     ],
-    slideNumber: 17,
-    imageType: 'selecao_turma'
+    slideNumber: 13,
+    imageType: 'slide_13'
   },
+
   {
     id: 13,
     section: 'matricula',
-    sectionTitle: 'Parte 2: Matrícula no Curso de Formação',
-    title: 'Confirmação da Matrícula',
-    description: 'Sua inscrição foi realizada com sucesso! Clique no botão "Fechar" no modal de confirmação.',
-    details: [
-      'O sistema registrará sua matrícula imediatamente.',
-      'Você já está liberado para iniciar os módulos.'
-    ],
-    slideNumber: 18,
-    imageType: 'sucesso_inscricao'
+    sectionTitle: 'Parte 2: Matrícula no Curso',
+    title: 'Como Matricular no Curso de Formação?',
+    description: 'Siga as etapas a seguir para realizar sua matrícula na turma do curso e dar início à capacitação.',
+    slideNumber: 14,
+    imageType: 'slide_14'
   },
   {
     id: 14,
     section: 'matricula',
-    sectionTitle: 'Parte 2: Matrícula no Curso de Formação',
-    title: 'Clicar no Botão "Acessar"',
-    description: 'Na página do curso, o botão "Inscrever" agora mudou para "Acessar". Clique em "Acessar".',
+    sectionTitle: 'Parte 2: Matrícula no Curso',
+    title: 'Reacessar o Link do Curso',
+    description: 'Com sua conta cadastrada e logada no AVAMEC, acesse novamente o link direto da Trilha Formativa MEC Gestão Presente.',
+    linkUrl: COURSE_URL,
+    actionText: 'Abrir Link do Curso',
     details: [
-      'Você será redirecionado para a área de aprendizado do curso.'
+      'Verifique se seu usuário permanece ativo no topo do site.',
+      'Abra o link direto para visualizar o botão de inscrição liberado.'
     ],
-    slideNumber: 19,
-    imageType: 'botao_acessar'
+    slideNumber: 15,
+    imageType: 'slide_15'
   },
   {
     id: 15,
     section: 'matricula',
-    sectionTitle: 'Parte 2: Matrícula no Curso de Formação',
-    title: 'Mensagem de Boas-vindas',
-    description: 'Leia o comunicado de boas-vindas da Trilha Formativa MEC Gestão Presente - Parte 1.',
+    sectionTitle: 'Parte 2: Matrícula no Curso',
+    title: 'Clicar no Botão "Inscrever"',
+    description: 'Na página de informações do curso, clique no botão azul "Inscrever" para abrir o seletor de turmas abertas.',
     details: [
-      'A trilha apresenta os fundamentos conceituais, normativos e operacionais do SGP.',
-      'Você explorará rotinas de cadastro, validação e atualização de dados educacionais.'
+      'Como você já está autenticado, o sistema exibirá o modal com a lista de turmas com vagas.'
     ],
-    slideNumber: 20,
-    imageType: 'boas_vindas'
+    slideNumber: 16,
+    imageType: 'slide_16'
   },
   {
     id: 16,
     section: 'matricula',
-    sectionTitle: 'Parte 2: Matrícula no Curso de Formação',
-    title: 'Iniciar o Curso',
-    description: 'Clique no botão azul "INICIAR CURSO" para dar início às videoaulas e atividades do módulo.',
+    sectionTitle: 'Parte 2: Matrícula no Curso',
+    title: 'Selecionar a Turma e Confirmar Inscrição',
+    description: 'No modal "Realizar inscrição no curso", marque uma turma com vagas disponíveis (ex: turma 1 001) e clique em "Confirmar inscrição".',
     details: [
-      'Complete os módulos no seu próprio ritmo.',
-      'Ao concluir 100% das atividades e avaliação, emita seu certificado de conclusão!'
+      'Caso a turma 1 001 esteja cheia, escolha a próxima turma disponível (turma 1 002, etc.).',
+      'O conteúdo e o certificado emitido são exatamente os mesmos em qualquer turma.'
+    ],
+    slideNumber: 17,
+    imageType: 'slide_17'
+  },
+  {
+    id: 17,
+    section: 'matricula',
+    sectionTitle: 'Parte 2: Matrícula no Curso',
+    title: 'Confirmação de Inscrição Realizada com Sucesso',
+    description: 'Sua inscrição na turma foi confirmada! Visualize a mensagem "Sua inscrição foi realizada com sucesso!" e clique em "Fechar".',
+    details: [
+      'Sua vaga está garantida na turma selecionada.',
+      'Você já está pronto para acessar todo o conteúdo pedagógico do curso.'
+    ],
+    slideNumber: 18,
+    imageType: 'slide_18'
+  },
+  {
+    id: 18,
+    section: 'matricula',
+    sectionTitle: 'Parte 2: Matrícula no Curso',
+    title: 'Clicar no Botão "Acessar"',
+    description: 'Na página do curso, o botão de inscrição foi atualizado para "Acessar". Clique no botão azul "Acessar" para entrar na sala do curso.',
+    details: [
+      'Você será direcionado para o ambiente virtual de aprendizado do SGP.'
+    ],
+    slideNumber: 19,
+    imageType: 'slide_19'
+  },
+  {
+    id: 19,
+    section: 'matricula',
+    sectionTitle: 'Parte 2: Matrícula no Curso',
+    title: 'Mensagem de Boas-vindas da Formação',
+    description: 'Leia o comunicado de boas-vindas apresentando os objetivos da Trilha Formativa MEC Gestão Presente - Parte 1.',
+    details: [
+      'A capacitação apoia os servidores no uso qualificado do Sistema Gestão Presente (SGP).',
+      'Explore os conceitos normativos, operacionais e regras de cadastramento de dados educacionais.'
+    ],
+    slideNumber: 20,
+    imageType: 'slide_20'
+  },
+  {
+    id: 20,
+    section: 'matricula',
+    sectionTitle: 'Parte 2: Matrícula no Curso',
+    title: 'Iniciar o Curso de Capacitação',
+    description: 'Na tela do curso ativo, clique no botão destacado "INICIAR CURSO" para dar início às aulas, vídeos e atividades.',
+    details: [
+      'Assista aos vídeos e responda aos questionários na sequência recomendada.',
+      'Ao atingir a pontuação necessária, seu certificado de conclusão estará disponível para download.'
     ],
     slideNumber: 21,
-    imageType: 'iniciar_curso'
+    imageType: 'slide_21'
+  },
+  {
+    id: 21,
+    section: 'aviso',
+    sectionTitle: 'Envio do Certificado',
+    title: 'Aviso Importante e Envio do Certificado SGP',
+    description: 'A realização da formação é OBRIGATÓRIA para todos os servidores com acesso ao SGP. Envie o certificado emitido até 31 de agosto de 2026.',
+    alert: 'Atenção: O certificado só é emitido 8 dias após o início do curso na AVAMEC. Inscreva-se até dia 23 de agosto para garantir a emissão e envio do comprovante até o prazo final de 31 de agosto aos e-mails pedemeiato@seduc.to.gov.br e iagor.santos@nees.ufal.br.',
+    slideNumber: 22,
+    imageType: 'slide_22'
+  },
+  {
+    id: 22,
+    section: 'aviso',
+    sectionTitle: 'Realização e Parcerias',
+    title: 'Instituições Responsáveis',
+    description: 'Capacitação realizada pelo Ministério da Educação (MEC), Universidade Federal de Alagoas (UFAL / NEES) e Secretaria da Educação do Governo do Estado do Tocantins.',
+    slideNumber: 23,
+    imageType: 'slide_23'
   }
 ];
 
@@ -244,8 +298,8 @@ export const FAQ_ITEMS = [
     answer: "SIM! A realização do Curso 'Trilha Formativa MEC Gestão Presente - Parte 1' é OBRIGATÓRIA para todos os servidores que terão acesso ao Sistema Gestão Presente (SGP)."
   },
   {
-    question: "Qual o prazo final para envio do certificado?",
-    answer: `O certificado de conclusão deve ser enviado até o dia 31 de agosto de 2026 para os e-mails ${EMAIL_SEDUC} e ${EMAIL_NEES}.`
+    question: "Qual o prazo final para inscrição e envio do certificado?",
+    answer: `Importante: O certificado só é emitido 8 dias após o início do curso. Portanto, o prazo limite para realizar sua INSCRIÇÃO no AVAMEC é até o dia 23 de agosto de 2026, garantindo a emissão e o envio do certificado até o prazo final de 31 de agosto de 2026 para os e-mails ${EMAIL_SEDUC} e ${EMAIL_NEES}.`
   },
   {
     question: "O que fazer se a Turma 1 001 estiver sem vagas?",

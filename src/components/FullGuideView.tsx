@@ -1,21 +1,19 @@
 import React, { useState } from 'react';
-import { Search, CheckCircle2, Circle, ExternalLink } from 'lucide-react';
+import { Search, CheckCircle2, Circle, ExternalLink, AlertCircle } from 'lucide-react';
 import { STEPS_DATA } from '../data/stepsData';
 import { MockupScreenshots } from './MockupScreenshots';
 
 interface Props {
   completedSteps: Record<number, boolean>;
   toggleStepComplete: (stepId: number) => void;
-  onSelectStep: (stepIndex: number) => void;
 }
 
 export const FullGuideView: React.FC<Props> = ({
   completedSteps,
-  toggleStepComplete,
-  onSelectStep
+  toggleStepComplete
 }) => {
   const [searchQuery, setSearchQuery] = useState('');
-  const [sectionFilter, setSectionFilter] = useState<'all' | 'cadastro' | 'matricula'>('all');
+  const [sectionFilter, setSectionFilter] = useState<'all' | 'cadastro' | 'matricula' | 'aviso'>('all');
 
   const filteredSteps = STEPS_DATA.filter((step) => {
     const matchesSearch =
@@ -30,7 +28,7 @@ export const FullGuideView: React.FC<Props> = ({
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-8 space-y-8">
-      <div className="bg-white p-6 rounded-2xl shadow-md border border-slate-200 space-y-4">
+      <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
         <div className="flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="relative w-full md:w-96">
             <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
@@ -39,40 +37,50 @@ export const FullGuideView: React.FC<Props> = ({
               placeholder="Buscar termo no guia (ex: GOV.BR, CPF, Turma)..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-semibold focus:ring-2 focus:ring-[#004d80] focus:outline-none"
+              className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-semibold focus:ring-2 focus:ring-sky-500 focus:outline-none"
             />
           </div>
 
-          <div className="flex items-center gap-2 w-full md:w-auto">
+          <div className="flex flex-wrap items-center gap-2 w-full md:w-auto">
             <button
               onClick={() => setSectionFilter('all')}
-              className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all ${
+              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                 sectionFilter === 'all'
-                  ? 'bg-[#004d80] text-white shadow-sm'
-                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                  ? 'bg-[#0f2942] text-white shadow-sm'
+                  : 'bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200'
               }`}
             >
-              Todas as Etapas (16)
+              Todas as Etapas (22)
             </button>
             <button
               onClick={() => setSectionFilter('cadastro')}
-              className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all ${
+              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                 sectionFilter === 'cadastro'
-                  ? 'bg-[#004d80] text-white shadow-sm'
-                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                  ? 'bg-[#0f2942] text-white shadow-sm'
+                  : 'bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200'
               }`}
             >
-              Parte 1: Cadastro (1-9)
+              Cadastro (1-12)
             </button>
             <button
               onClick={() => setSectionFilter('matricula')}
-              className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all ${
+              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                 sectionFilter === 'matricula'
-                  ? 'bg-[#004d80] text-white shadow-sm'
-                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                  ? 'bg-[#0f2942] text-white shadow-sm'
+                  : 'bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200'
               }`}
             >
-              Parte 2: Matrícula (10-16)
+              Matrícula (13-20)
+            </button>
+            <button
+              onClick={() => setSectionFilter('aviso')}
+              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                sectionFilter === 'aviso'
+                  ? 'bg-[#0f2942] text-white shadow-sm'
+                  : 'bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200'
+              }`}
+            >
+              Aviso (21-22)
             </button>
           </div>
         </div>
@@ -87,7 +95,7 @@ export const FullGuideView: React.FC<Props> = ({
                 setSearchQuery('');
                 setSectionFilter('all');
               }}
-              className="text-xs text-[#004d80] underline font-semibold"
+              className="text-xs text-[#0f2942] underline font-semibold cursor-pointer"
             >
               Limpar filtros de busca
             </button>
@@ -100,25 +108,25 @@ export const FullGuideView: React.FC<Props> = ({
               <div
                 key={step.id}
                 id={`step-${step.id}`}
-                className="bg-white rounded-2xl p-6 shadow-md border border-slate-200 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start relative print-break-inside-avoid"
+                className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start relative print-break-inside-avoid"
               >
                 <div className="lg:col-span-6 space-y-4 text-left">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <span className="w-8 h-8 rounded-xl bg-[#004d80] text-white flex items-center justify-center font-black text-xs shadow">
+                      <span className="w-8 h-8 rounded-xl bg-[#0f2942] text-white flex items-center justify-center font-black text-xs shadow-sm">
                         {step.id}
                       </span>
-                      <span className="text-xs font-bold text-slate-400">
+                      <span className="text-xs font-bold text-slate-500">
                         {step.sectionTitle}
                       </span>
                     </div>
 
                     <button
                       onClick={() => toggleStepComplete(step.id)}
-                      className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
+                      className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                         isDone
                           ? 'bg-emerald-600 text-white shadow-sm'
-                          : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                          : 'bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200'
                       }`}
                     >
                       {isDone ? <CheckCircle2 className="w-4 h-4" /> : <Circle className="w-4 h-4" />}
@@ -126,7 +134,7 @@ export const FullGuideView: React.FC<Props> = ({
                     </button>
                   </div>
 
-                  <h3 className="text-xl font-bold text-[#004d80]">
+                  <h3 className="text-xl font-black text-[#0f2942]">
                     {step.title}
                   </h3>
 
@@ -139,7 +147,7 @@ export const FullGuideView: React.FC<Props> = ({
                       href={step.linkUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-bold text-[#004d80] hover:underline"
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0f2942] hover:underline"
                     >
                       <span>Acessar link do curso</span>
                       <ExternalLink className="w-3.5 h-3.5" />
@@ -147,31 +155,30 @@ export const FullGuideView: React.FC<Props> = ({
                   )}
 
                   {step.details && step.details.length > 0 && (
-                    <ul className="bg-slate-50 p-3.5 rounded-xl space-y-1 text-xs text-slate-600 border border-slate-200">
+                    <ul className="bg-slate-50 p-3.5 rounded-xl space-y-1 text-xs text-slate-600 border border-slate-200 font-medium">
                       {step.details.map((d, dIdx) => (
                         <li key={dIdx} className="flex items-start gap-1.5">
-                          <span className="text-[#004d80] font-bold">•</span>
+                          <span className="text-[#0f2942] font-bold">•</span>
                           <span>{d}</span>
                         </li>
                       ))}
                     </ul>
                   )}
 
-                  <div className="pt-2">
-                    <button
-                      onClick={() => onSelectStep(step.id - 1)}
-                      className="text-xs font-semibold text-slate-500 hover:text-[#004d80] transition-colors"
-                    >
-                      🔍 Ver esta etapa no Modo Guiado →
-                    </button>
-                  </div>
+                  {step.alert && (
+                    <div className="bg-sky-50 p-4 rounded-xl border border-sky-300 flex items-start gap-3 text-xs text-sky-900 font-semibold">
+                      <AlertCircle className="w-5 h-5 text-sky-700 shrink-0 mt-0.5" />
+                      <span>{step.alert}</span>
+                    </div>
+                  )}
+
                 </div>
 
                 <div className="lg:col-span-6">
                   <MockupScreenshots 
                     type={step.imageType} 
                     slideNumber={step.slideNumber}
-                    secondarySlideNumber={step.secondarySlideNumber}
+                    stepNumber={step.id}
                   />
                 </div>
               </div>

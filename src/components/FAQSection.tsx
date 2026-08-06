@@ -11,14 +11,14 @@ export const FAQSection: React.FC = () => {
 
   return (
     <section className="max-w-4xl mx-auto px-4 py-10 no-print">
-      <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-slate-200 space-y-6 text-left">
+      <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-6 text-left">
         
         <div className="flex items-center gap-3 border-b border-slate-200 pb-4">
-          <div className="p-2.5 bg-[#f0f7fc] text-[#004d80] rounded-xl font-bold">
+          <div className="p-2.5 bg-slate-100 text-[#0f2942] rounded-xl font-bold border border-slate-200">
             <HelpCircle className="w-6 h-6" />
           </div>
           <div>
-            <h3 className="text-xl font-bold text-[#004d80]">
+            <h3 className="text-xl font-black text-[#0f2942]">
               Dúvidas Frequentes (FAQ)
             </h3>
             <p className="text-xs text-slate-500 font-medium">
@@ -38,18 +38,18 @@ export const FAQSection: React.FC = () => {
               >
                 <button
                   onClick={() => toggleFAQ(idx)}
-                  className="w-full flex items-center justify-between p-4 text-left font-bold text-sm text-[#004d80] hover:bg-[#f0f7fc]/50 transition-colors"
+                  className="w-full flex items-center justify-between p-4 text-left font-bold text-sm text-[#0f2942] hover:bg-slate-50 transition-colors cursor-pointer"
                 >
                   <span>{item.question}</span>
                   {isOpen ? (
-                    <ChevronUp className="w-4 h-4 text-[#004d80] shrink-0" />
+                    <ChevronUp className="w-4 h-4 text-[#0f2942] shrink-0" />
                   ) : (
                     <ChevronDown className="w-4 h-4 text-slate-400 shrink-0" />
                   )}
                 </button>
 
                 {isOpen && (
-                  <div className="p-4 pt-0 text-xs text-slate-700 border-t border-slate-100 leading-relaxed bg-slate-50 font-medium">
+                  <div className="p-4 text-xs text-slate-700 border-t border-slate-100 leading-relaxed bg-slate-50 font-medium">
                     {item.answer}
                   </div>
                 )}
