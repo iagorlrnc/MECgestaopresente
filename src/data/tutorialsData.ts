@@ -38,7 +38,7 @@ export const TUTORIALS_DATA: Tutorial[] = [
     route: '/sgp-rotinas-essenciais',
     badge: 'Em Breve',
     stepCount: 12,
-    deadline: 'Consultar para tirar dúvidas',
+    deadline: 'Consultar para esclarecer dúvidas',
     isAvailable: false,
     imageType: 'sgp_rotinas'
   },
