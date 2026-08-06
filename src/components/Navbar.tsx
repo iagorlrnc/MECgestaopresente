@@ -3,13 +3,14 @@ import {
   RotateCcw, 
   Share2, 
   Check, 
-  Printer, 
+  Download, 
   LayoutList, 
   MapPin 
 } from 'lucide-react';
 import logoImg from '../assets/logogestaopresente.png';
 import logoNeesImg from '../assets/logonees.png';
 import logoSeducImg from '../assets/logoseduc.png';
+import guiaPdf from '../assets/avamec/GUIA-AVAMEC.pdf';
 
 interface Props {
   viewMode: 'stepper' | 'full';
@@ -32,10 +33,6 @@ export const Navbar: React.FC<Props> = ({
     navigator.clipboard.writeText(window.location.href);
     setCopiedLink(true);
     setTimeout(() => setCopiedLink(false), 2500);
-  };
-
-  const handlePrint = () => {
-    window.print();
   };
 
   const percentage = Math.round((completedCount / totalCount) * 100);
@@ -96,13 +93,14 @@ export const Navbar: React.FC<Props> = ({
               </button>
             </div>
 
-            <button
-              onClick={handlePrint}
-              className="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 border border-slate-300 transition-colors cursor-pointer"
-              title="Imprimir Guia ou Gerar PDF"
+            <a
+              href={guiaPdf}
+              download="GUIA-AVAMEC.pdf"
+              className="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 border border-slate-300 transition-colors cursor-pointer flex items-center justify-center"
+              title="Baixar Guia em PDF"
             >
-              <Printer className="w-4 h-4" />
-            </button>
+              <Download className="w-4 h-4" />
+            </a>
 
             <button
               onClick={handleShareLink}

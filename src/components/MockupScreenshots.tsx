@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { SLIDE_IMAGES } from '../assets/slideImages';
 import { ZoomIn, X, Maximize2 } from 'lucide-react';
 
@@ -30,6 +30,17 @@ const TYPE_TO_SLIDE: Record<string, number> = {
 
 export const MockupScreenshots: React.FC<Props> = ({ type, slideNumber, secondarySlideNumber, stepNumber }) => {
   const [activeModalImg, setActiveModalImg] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (activeModalImg) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [activeModalImg]);
 
   const mainSlideId = slideNumber || (type ? TYPE_TO_SLIDE[type] : 1) || 1;
   const displayStepNumber = stepNumber ?? (slideNumber ? slideNumber - 1 : mainSlideId);
@@ -93,7 +104,10 @@ export const MockupScreenshots: React.FC<Props> = ({ type, slideNumber, secondar
           onClick={() => setActiveModalImg(null)}
           className="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4 cursor-zoom-out animate-fadeIn"
         >
-          <div className="relative max-w-6xl max-h-[92vh] overflow-hidden rounded-2xl border border-slate-700 shadow-2xl bg-black">
+          <div 
+            className="relative max-w-6xl max-h-[92vh] overflow-hidden rounded-2xl border border-slate-700 shadow-2xl bg-black cursor-default"
+            onClick={(e) => e.stopPropagation()}
+          >
             <button
               onClick={() => setActiveModalImg(null)}
               className="absolute top-4 right-4 z-50 bg-black/70 hover:bg-red-600 text-white p-2.5 rounded-full shadow-lg transition-colors cursor-pointer"

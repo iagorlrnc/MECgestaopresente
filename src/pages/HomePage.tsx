@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Search, ArrowRight, Clock, BookOpen, Lock } from 'lucide-react';
+import { Search, ArrowRight, Clock, BookOpen, Lock, GraduationCap, HelpCircle, Mail, Copy, Check, X } from 'lucide-react';
 import { TUTORIALS_DATA } from '../data/tutorialsData';
 import { SLIDE_IMAGES } from '../assets/slideImages';
 import logoImg from '../assets/logogestaopresente.png';
@@ -9,6 +9,19 @@ import logoSeducImg from '../assets/logoseduc.png';
 
 export default function HomePage() {
   const [searchQuery, setSearchQuery] = useState('');
+  const [isFaqModalOpen, setIsFaqModalOpen] = useState(false);
+  const [copiedFaqEmail, setCopiedFaqEmail] = useState(false);
+
+  useEffect(() => {
+    if (isFaqModalOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [isFaqModalOpen]);
 
   const filteredTutorials = TUTORIALS_DATA.filter((tutorial) => {
     const matchesSearch =
@@ -35,6 +48,21 @@ export default function HomePage() {
                 <div className="w-px h-8 bg-slate-200"></div>
                 <img src={logoSeducImg} alt="SEDUC-TO" className="h-10 w-auto object-contain" />
               </div>
+            </div>
+
+            <div className="flex items-center gap-3">
+              <div className="hidden md:flex items-center gap-2 px-3 py-1.5 bg-slate-100 border border-slate-200 rounded-xl text-xs font-bold text-[#0f2942]">
+                <GraduationCap className="w-4 h-4 text-[#0f2942]" />
+                <span>Portal de Capacitação SGP</span>
+              </div>
+
+              <button
+                onClick={() => setIsFaqModalOpen(true)}
+                className="inline-flex items-center gap-2 bg-[#0f2942] hover:bg-[#1a385c] text-white font-extrabold text-xs px-4 py-2.5 rounded-xl shadow-sm transition-all cursor-pointer"
+              >
+                <HelpCircle className="w-3.5 h-3.5 text-sky-300" />
+                <span>Suporte</span>
+              </button>
             </div>
           </div>
         </div>
@@ -183,6 +211,81 @@ export default function HomePage() {
           </div>
         </div>
       </footer>
+
+      {/* Modal Dúvidas Frequentes */}
+      {isFaqModalOpen && (
+        <div 
+          className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4"
+          onClick={() => setIsFaqModalOpen(false)}
+        >
+          <div 
+            className="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 space-y-6 shadow-2xl border border-slate-100 text-left relative animate-in fade-in zoom-in-95 duration-200"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              onClick={() => setIsFaqModalOpen(false)}
+              className="absolute top-4 right-4 text-slate-400 hover:text-slate-600 p-1.5 rounded-full hover:bg-slate-100 transition-colors cursor-pointer"
+            >
+              <X className="w-5 h-5" />
+            </button>
+
+            <div className="flex items-center gap-3">
+              <div className="w-12 h-12 rounded-2xl bg-[#0f2942] text-white flex items-center justify-center font-bold shrink-0 shadow-sm">
+                <HelpCircle className="w-6 h-6 text-sky-300" />
+              </div>
+              <div>
+                <h3 className="text-xl font-black text-[#0f2942]">
+                  Dúvidas
+                </h3>
+              </div>
+            </div>
+
+            <p className="text-xs sm:text-sm text-slate-600 font-medium leading-relaxed">
+              Caso tenha dúvidas referente ao MEC Gestão Presente, entre em contato pelo e-mail abaixo:
+            </p>
+
+            <div className="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2">
+              <span className="text-[10px] text-slate-500 font-bold uppercase tracking-wider block">
+                Consultor Territorial do Estado do Tocantins
+              </span>
+              <div className="font-mono text-xs sm:text-sm font-extrabold text-[#0f2942] break-all select-all">
+                iagor.santos@nees.ufal.br
+              </div>
+            </div>
+
+            <div className="flex items-center gap-3 pt-2">
+              <button
+                onClick={() => {
+                  navigator.clipboard.writeText('iagor.santos@nees.ufal.br');
+                  setCopiedFaqEmail(true);
+                  setTimeout(() => setCopiedFaqEmail(false), 2500);
+                }}
+                className="flex-1 flex items-center justify-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs py-3 px-4 rounded-xl border border-slate-300 transition-all cursor-pointer"
+              >
+                {copiedFaqEmail ? (
+                  <>
+                    <Check className="w-4 h-4 text-emerald-600" />
+                    <span>Copiado!</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-4 h-4 text-slate-500" />
+                    <span>Copiar E-mail</span>
+                  </>
+                )}
+              </button>
+
+              <a
+                href="mailto:iagor.santos@nees.ufal.br?subject=Duvida%20Trilha%20Formativa%20MEC%20Gestao%20Presente"
+                className="flex-1 flex items-center justify-center gap-2 bg-[#0f2942] hover:bg-[#1a385c] text-white font-extrabold text-xs py-3 px-4 rounded-xl shadow transition-all"
+              >
+                <Mail className="w-4 h-4" />
+                <span>Enviar E-mail</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
 
     </div>
   );
