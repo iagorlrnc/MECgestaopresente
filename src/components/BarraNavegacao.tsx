@@ -12,30 +12,30 @@ import logoNeesImg from '../assets/logonees.png';
 import logoSeducImg from '../assets/logoseduc.png';
 import guiaPdf from '../assets/avamec/GUIA-AVAMEC.pdf';
 
-interface Props {
-  viewMode: 'stepper' | 'full';
-  setViewMode: (mode: 'stepper' | 'full') => void;
-  completedCount: number;
-  totalCount: number;
-  onResetProgress: () => void;
+interface PropsBarraNavegacao {
+  modoVisualizacao: 'stepper' | 'full';
+  definirModoVisualizacao: (modo: 'stepper' | 'full') => void;
+  quantidadeConcluidos: number;
+  quantidadeTotal: number;
+  aoReiniciarProgresso: () => void;
 }
 
-export const Navbar: React.FC<Props> = ({
-  viewMode,
-  setViewMode,
-  completedCount,
-  totalCount,
-  onResetProgress
+export const BarraNavegacao: React.FC<PropsBarraNavegacao> = ({
+  modoVisualizacao,
+  definirModoVisualizacao,
+  quantidadeConcluidos,
+  quantidadeTotal,
+  aoReiniciarProgresso
 }) => {
-  const [copiedLink, setCopiedLink] = useState(false);
+  const [linkCopiado, setLinkCopiado] = useState(false);
 
-  const handleShareLink = () => {
+  const handleCompartilharLink = () => {
     navigator.clipboard.writeText(window.location.href);
-    setCopiedLink(true);
-    setTimeout(() => setCopiedLink(false), 2500);
+    setLinkCopiado(true);
+    setTimeout(() => setLinkCopiado(false), 2500);
   };
 
-  const percentage = Math.round((completedCount / totalCount) * 100);
+  const porcentagem = Math.round((quantidadeConcluidos / quantidadeTotal) * 100);
 
   return (
     <header className="bg-white border-b border-slate-200 text-slate-800 shadow-sm print:hidden">
@@ -63,15 +63,15 @@ export const Navbar: React.FC<Props> = ({
                 <span>Progresso no guia</span>
               </span>
               <span className="bg-[#0f2942] text-white font-extrabold text-[10px] px-1.5 py-0.5 rounded">
-                {percentage}%
+                {porcentagem}%
               </span>
             </div>
 
             <div className="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200">
               <button
-                onClick={() => setViewMode('stepper')}
+                onClick={() => definirModoVisualizacao('stepper')}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                  viewMode === 'stepper'
+                  modoVisualizacao === 'stepper'
                     ? 'bg-[#0f2942] text-white shadow-sm'
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
@@ -81,9 +81,9 @@ export const Navbar: React.FC<Props> = ({
               </button>
 
               <button
-                onClick={() => setViewMode('full')}
+                onClick={() => definirModoVisualizacao('full')}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                  viewMode === 'full'
+                  modoVisualizacao === 'full'
                     ? 'bg-[#0f2942] text-white shadow-sm'
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
@@ -103,16 +103,16 @@ export const Navbar: React.FC<Props> = ({
             </a>
 
             <button
-              onClick={handleShareLink}
+              onClick={handleCompartilharLink}
               className="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 border border-slate-300 transition-colors relative cursor-pointer"
               title="Compartilhar Link do Guia"
             >
-              {copiedLink ? <Check className="w-4 h-4 text-emerald-600" /> : <Share2 className="w-4 h-4" />}
+              {linkCopiado ? <Check className="w-4 h-4 text-emerald-600" /> : <Share2 className="w-4 h-4" />}
             </button>
 
-            {completedCount > 0 && (
+            {quantidadeConcluidos > 0 && (
               <button
-                onClick={onResetProgress}
+                onClick={aoReiniciarProgresso}
                 className="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-red-700 border border-slate-300 transition-colors cursor-pointer"
                 title="Reiniciar Progresso"
               >

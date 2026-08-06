@@ -1,15 +1,14 @@
 import React, { useState } from 'react';
 import { ExternalLink, Copy, BookOpen, CheckCircle2 } from 'lucide-react';
-import { COURSE_URL } from '../data/stepsData';
+import { URL_CURSO } from '../data/dadosPassos';
 
+export const ApresentacaoPrincipal: React.FC = () => {
+  const [copiado, setCopiado] = useState(false);
 
-export const Hero: React.FC = () => {
-  const [copied, setCopied] = useState(false);
-
-  const handleCopyLink = () => {
-    navigator.clipboard.writeText(COURSE_URL);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2500);
+  const handleCopiarLink = () => {
+    navigator.clipboard.writeText(URL_CURSO);
+    setCopiado(true);
+    setTimeout(() => setCopiado(false), 2500);
   };
 
   return (
@@ -42,15 +41,15 @@ export const Hero: React.FC = () => {
 
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
             <div className="bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-xs font-mono font-semibold text-slate-800 truncate flex-1">
-              <span className="truncate">{COURSE_URL}</span>
+              <span className="truncate">{URL_CURSO}</span>
             </div>
 
             <div className="flex items-center gap-2">
               <button
-                onClick={handleCopyLink}
+                onClick={handleCopiarLink}
                 className="flex-1 sm:flex-none flex items-center justify-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs px-4 py-3 rounded-xl transition-all border border-slate-300 cursor-pointer"
               >
-                {copied ? (
+                {copiado ? (
                   <>
                     <CheckCircle2 className="w-4 h-4 text-emerald-600" />
                     <span>Copiado!</span>
@@ -64,7 +63,7 @@ export const Hero: React.FC = () => {
               </button>
 
               <a
-                href={COURSE_URL}
+                href={URL_CURSO}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex-1 sm:flex-none flex items-center justify-center gap-2 bg-[#0f2942] hover:bg-[#1a385c] text-white text-xs font-extrabold px-5 py-3 rounded-xl shadow transition-all"

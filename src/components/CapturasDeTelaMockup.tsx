@@ -1,15 +1,15 @@
 import React, { useState, useEffect } from 'react';
-import { SLIDE_IMAGES } from '../assets/slideImages';
+import { IMAGENS_SLIDES } from '../assets/imagensSlides';
 import { ZoomIn, X, Maximize2 } from 'lucide-react';
 
-interface Props {
-  type?: string;
-  slideNumber?: number;
-  secondarySlideNumber?: number;
-  stepNumber?: number;
+interface PropsCapturasDeTelaMockup {
+  tipo?: string;
+  numeroSlide?: number;
+  numeroSlideSecundario?: number;
+  numeroPasso?: number;
 }
 
-const TYPE_TO_SLIDE: Record<string, number> = {
+const TIPO_PARA_SLIDE: Record<string, number> = {
   hero_avamec: 3,
   course_info_inscrever: 4,
   modal_acessar_gov: 5,
@@ -28,11 +28,16 @@ const TYPE_TO_SLIDE: Record<string, number> = {
   aviso_certificado: 22,
 };
 
-export const MockupScreenshots: React.FC<Props> = ({ type, slideNumber, secondarySlideNumber, stepNumber }) => {
-  const [activeModalImg, setActiveModalImg] = useState<string | null>(null);
+export const CapturasDeTelaMockup: React.FC<PropsCapturasDeTelaMockup> = ({
+  tipo,
+  numeroSlide,
+  numeroSlideSecundario,
+  numeroPasso
+}) => {
+  const [imagemModalAtiva, setImagemModalAtiva] = useState<string | null>(null);
 
   useEffect(() => {
-    if (activeModalImg) {
+    if (imagemModalAtiva) {
       document.body.style.overflow = 'hidden';
     } else {
       document.body.style.overflow = '';
@@ -40,28 +45,28 @@ export const MockupScreenshots: React.FC<Props> = ({ type, slideNumber, secondar
     return () => {
       document.body.style.overflow = '';
     };
-  }, [activeModalImg]);
+  }, [imagemModalAtiva]);
 
-  const mainSlideId = slideNumber || (type ? TYPE_TO_SLIDE[type] : 1) || 1;
-  const displayStepNumber = stepNumber ?? (slideNumber ? slideNumber - 1 : mainSlideId);
-  const primaryImgSrc = SLIDE_IMAGES[mainSlideId];
-  const secondaryImgSrc = secondarySlideNumber ? SLIDE_IMAGES[secondarySlideNumber] : null;
+  const idSlidePrincipal = numeroSlide || (tipo ? TIPO_PARA_SLIDE[tipo] : 1) || 1;
+  const numeroPassoExibicao = numeroPasso ?? (numeroSlide ? numeroSlide - 1 : idSlidePrincipal);
+  const imagemPrincipalSrc = IMAGENS_SLIDES[idSlidePrincipal];
+  const imagemSecundariaSrc = numeroSlideSecundario ? IMAGENS_SLIDES[numeroSlideSecundario] : null;
 
   return (
     <div className="space-y-4 text-left">
-      {secondaryImgSrc && (
+      {imagemSecundariaSrc && (
         <div className="bg-white rounded-2xl p-2 shadow-sm border border-slate-200 text-left overflow-hidden">
           <div className="flex items-center justify-between text-[11px] font-bold text-slate-500 px-3 py-1.5 border-b border-slate-100">
-            <span>SLIDE ANTERIOR ({secondarySlideNumber}.png)</span>
+            <span>SLIDE ANTERIOR ({numeroSlideSecundario}.png)</span>
             <span className="text-[#0f2942]">Contexto da Etapa</span>
           </div>
           <div 
-            onClick={() => setActiveModalImg(secondaryImgSrc)}
+            onClick={() => setImagemModalAtiva(imagemSecundariaSrc)}
             className="relative group cursor-pointer overflow-hidden rounded-xl bg-slate-100 mt-2"
           >
             <img 
-              src={secondaryImgSrc} 
-              alt={`Slide ${secondarySlideNumber}`}
+              src={imagemSecundariaSrc} 
+              alt={`Slide ${numeroSlideSecundario}`}
               className="w-full h-auto object-cover rounded-xl transition-transform duration-300 group-hover:scale-[1.02]" 
             />
             <div className="absolute inset-0 bg-[#0f2942]/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white font-bold text-xs gap-1.5">
@@ -74,10 +79,10 @@ export const MockupScreenshots: React.FC<Props> = ({ type, slideNumber, secondar
       <div className="bg-white rounded-2xl p-2.5 shadow-sm border border-slate-200 text-left overflow-hidden relative">
         <div className="flex items-center justify-between text-xs font-extrabold text-slate-700 px-3 py-2 border-b border-slate-100">
           <div className="flex items-center gap-2">
-            <span className="text-[#0f2942]">ETAPA {displayStepNumber}</span>
+            <span className="text-[#0f2942]">ETAPA {numeroPassoExibicao}</span>
           </div>
           <button 
-            onClick={() => setActiveModalImg(primaryImgSrc)}
+            onClick={() => setImagemModalAtiva(imagemPrincipalSrc)}
             className="flex items-center gap-1 text-[11px] text-[#0f2942] hover:underline font-bold bg-slate-100 px-2.5 py-1 rounded-lg border border-slate-300 cursor-pointer"
           >
             <Maximize2 className="w-3.5 h-3.5" /> Ampliar Imagem
@@ -85,12 +90,12 @@ export const MockupScreenshots: React.FC<Props> = ({ type, slideNumber, secondar
         </div>
 
         <div 
-          onClick={() => setActiveModalImg(primaryImgSrc)}
+          onClick={() => setImagemModalAtiva(imagemPrincipalSrc)}
           className="relative group cursor-pointer overflow-hidden rounded-xl bg-slate-50 mt-2 border border-slate-100"
         >
           <img 
-            src={primaryImgSrc} 
-            alt={`Slide ${mainSlideId}`}
+            src={imagemPrincipalSrc} 
+            alt={`Slide ${idSlidePrincipal}`}
             className="w-full h-auto object-contain rounded-xl shadow-inner transition-transform duration-300 group-hover:scale-[1.01]" 
           />
           <div className="absolute inset-0 bg-[#0f2942]/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white font-black text-sm gap-2 backdrop-blur-[2px]">
@@ -99,9 +104,9 @@ export const MockupScreenshots: React.FC<Props> = ({ type, slideNumber, secondar
         </div>
       </div>
 
-      {activeModalImg && (
+      {imagemModalAtiva && (
         <div 
-          onClick={() => setActiveModalImg(null)}
+          onClick={() => setImagemModalAtiva(null)}
           className="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4 cursor-zoom-out animate-fadeIn"
         >
           <div 
@@ -109,14 +114,14 @@ export const MockupScreenshots: React.FC<Props> = ({ type, slideNumber, secondar
             onClick={(e) => e.stopPropagation()}
           >
             <button
-              onClick={() => setActiveModalImg(null)}
+              onClick={() => setImagemModalAtiva(null)}
               className="absolute top-4 right-4 z-50 bg-black/70 hover:bg-red-600 text-white p-2.5 rounded-full shadow-lg transition-colors cursor-pointer"
               title="Fechar (ESC)"
             >
               <X className="w-6 h-6" />
             </button>
             <img 
-              src={activeModalImg} 
+              src={imagemModalAtiva} 
               alt="Slide Ampliado"
               className="w-full h-auto max-h-[88vh] object-contain mx-auto rounded-xl" 
             />

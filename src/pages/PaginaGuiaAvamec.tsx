@@ -1,23 +1,23 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Navbar } from '../components/Navbar';
-import { Hero } from '../components/Hero';
-import { InteractiveStepper } from '../components/InteractiveStepper';
-import { FullGuideView } from '../components/FullGuideView';
-import { ImportantNotice } from '../components/ImportantNotice';
-import { FAQSection } from '../components/FAQSection';
-import { PrintGuideView } from '../components/PrintGuideView';
-import { STEPS_DATA } from '../data/stepsData';
+import { BarraNavegacao } from '../components/BarraNavegacao';
+import { ApresentacaoPrincipal } from '../components/ApresentacaoPrincipal';
+import { PassoAPassoInterativo } from '../components/PassoAPassoInterativo';
+import { VisualizacaoGuiaCompleto } from '../components/VisualizacaoGuiaCompleto';
+import { AvisoImportante } from '../components/AvisoImportante';
+import { SecaoPerguntasFrequentes } from '../components/SecaoPerguntasFrequentes';
+import { VisualizacaoImpressaoGuia } from '../components/VisualizacaoImpressaoGuia';
+import { DADOS_PASSOS } from '../data/dadosPassos';
 import { GraduationCap, ArrowLeft } from 'lucide-react';
 
-export default function AvamecGuidePage() {
-  const [viewMode, setViewMode] = useState<'stepper' | 'full'>('stepper');
-  const [currentStepIndex, setCurrentStepIndex] = useState<number>(0);
+export default function PaginaGuiaAvamec() {
+  const [modoVisualizacao, setModoVisualizacao] = useState<'stepper' | 'full'>('stepper');
+  const [indicePassoAtual, setIndicePassoAtual] = useState<number>(0);
   
-  const [completedSteps, setCompletedSteps] = useState<Record<number, boolean>>(() => {
+  const [passosConcluidos, setPassosConcluidos] = useState<Record<number, boolean>>(() => {
     try {
-      const saved = localStorage.getItem('avamec_guide_progress');
-      return saved ? JSON.parse(saved) : {};
+      const salvo = localStorage.getItem('avamec_guide_progress');
+      return salvo ? JSON.parse(salvo) : {};
     } catch {
       return {};
     }
@@ -25,27 +25,27 @@ export default function AvamecGuidePage() {
 
   useEffect(() => {
     try {
-      localStorage.setItem('avamec_guide_progress', JSON.stringify(completedSteps));
+      localStorage.setItem('avamec_guide_progress', JSON.stringify(passosConcluidos));
     } catch (e) {
-      console.error('Failed to save progress to localStorage', e);
+      console.error('Falha ao salvar progresso no localStorage', e);
     }
-  }, [completedSteps]);
+  }, [passosConcluidos]);
 
-  const toggleStepComplete = (stepId: number) => {
-    setCompletedSteps((prev) => ({
-      ...prev,
-      [stepId]: !prev[stepId]
+  const alternarConclusaoPasso = (idPasso: number) => {
+    setPassosConcluidos((anterior) => ({
+      ...anterior,
+      [idPasso]: !anterior[idPasso]
     }));
   };
 
-  const resetProgress = () => {
+  const reiniciarProgresso = () => {
     if (window.confirm('Deseja realmente reiniciar todo o progresso do guia?')) {
-      setCompletedSteps({});
+      setPassosConcluidos({});
     }
   };
 
-  const completedCount = Object.values(completedSteps).filter(Boolean).length;
-  const totalCount = STEPS_DATA.length;
+  const quantidadeConcluidos = Object.values(passosConcluidos).filter(Boolean).length;
+  const quantidadeTotal = DADOS_PASSOS.length;
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-800 flex flex-col font-sans selection:bg-[#0f2942] selection:text-white">
@@ -63,35 +63,35 @@ export default function AvamecGuidePage() {
           </div>
         </div>
 
-        <Navbar
-          viewMode={viewMode}
-          setViewMode={setViewMode}
-          completedCount={completedCount}
-          totalCount={totalCount}
-          onResetProgress={resetProgress}
+        <BarraNavegacao
+          modoVisualizacao={modoVisualizacao}
+          definirModoVisualizacao={setModoVisualizacao}
+          quantidadeConcluidos={quantidadeConcluidos}
+          quantidadeTotal={quantidadeTotal}
+          aoReiniciarProgresso={reiniciarProgresso}
         />
       </div>
 
       <main className="flex-1 space-y-4 print:hidden">
-        <Hero />
+        <ApresentacaoPrincipal />
 
-        {viewMode === 'stepper' ? (
-          <InteractiveStepper
-            currentStepIndex={currentStepIndex}
-            setCurrentStepIndex={setCurrentStepIndex}
-            completedSteps={completedSteps}
-            toggleStepComplete={toggleStepComplete}
+        {modoVisualizacao === 'stepper' ? (
+          <PassoAPassoInterativo
+            indicePassoAtual={indicePassoAtual}
+            definirIndicePassoAtual={setIndicePassoAtual}
+            passosConcluidos={passosConcluidos}
+            alternarConclusaoPasso={alternarConclusaoPasso}
           />
         ) : (
-          <FullGuideView
-            completedSteps={completedSteps}
-            toggleStepComplete={toggleStepComplete}
+          <VisualizacaoGuiaCompleto
+            passosConcluidos={passosConcluidos}
+            alternarConclusaoPasso={alternarConclusaoPasso}
           />
         )}
 
-        <ImportantNotice />
+        <AvisoImportante />
 
-        <FAQSection />
+        <SecaoPerguntasFrequentes />
       </main>
 
       <footer className="bg-[#0b1d30] text-white py-10 px-4 text-center text-xs no-print border-t border-[#163350] print:hidden">
@@ -116,9 +116,9 @@ export default function AvamecGuidePage() {
 
           <div className="text-[11px] text-slate-500 pt-4 border-t border-slate-800 flex flex-col items-center justify-center text-center gap-2 max-w-4xl mx-auto">
             <span>© 2026 - Guia de Orientação </span>
-            {completedCount > 0 && (
+            {quantidadeConcluidos > 0 && (
               <button
-                onClick={resetProgress}
+                onClick={reiniciarProgresso}
                 className="text-slate-400 hover:text-slate-200 underline transition-colors cursor-pointer"
               >
                 Resetar meu progresso local
@@ -129,7 +129,7 @@ export default function AvamecGuidePage() {
       </footer>
 
       {/* Componente impresso exclusivo para gerar PDF com todas as 22 etapas e imagens */}
-      <PrintGuideView />
+      <VisualizacaoImpressaoGuia />
     </div>
   );
 }

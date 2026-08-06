@@ -1,19 +1,19 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Search, ArrowRight, Clock, BookOpen, Lock, GraduationCap, HelpCircle, Mail, Copy, Check, X } from 'lucide-react';
-import { TUTORIALS_DATA } from '../data/tutorialsData';
-import { SLIDE_IMAGES } from '../assets/slideImages';
+import { DADOS_TUTORIAIS } from '../data/dadosTutoriais';
+import { IMAGENS_SLIDES } from '../assets/imagensSlides';
 import logoImg from '../assets/logogestaopresente.png';
 import logoNeesImg from '../assets/logonees.png';
 import logoSeducImg from '../assets/logoseduc.png';
 
-export default function HomePage() {
-  const [searchQuery, setSearchQuery] = useState('');
-  const [isFaqModalOpen, setIsFaqModalOpen] = useState(false);
-  const [copiedFaqEmail, setCopiedFaqEmail] = useState(false);
+export default function PaginaInicial() {
+  const [consultaBusca, setConsultaBusca] = useState('');
+  const [modalFaqAberto, setModalFaqAberto] = useState(false);
+  const [emailFaqCopiado, setEmailFaqCopiado] = useState(false);
 
   useEffect(() => {
-    if (isFaqModalOpen) {
+    if (modalFaqAberto) {
       document.body.style.overflow = 'hidden';
     } else {
       document.body.style.overflow = '';
@@ -21,14 +21,14 @@ export default function HomePage() {
     return () => {
       document.body.style.overflow = '';
     };
-  }, [isFaqModalOpen]);
+  }, [modalFaqAberto]);
 
-  const filteredTutorials = TUTORIALS_DATA.filter((tutorial) => {
-    const matchesSearch =
-      tutorial.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      tutorial.subtitle.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      tutorial.description.toLowerCase().includes(searchQuery.toLowerCase());
-    return matchesSearch;
+  const tutoriaisFiltrados = DADOS_TUTORIAIS.filter((tutorial) => {
+    const correspondeBusca =
+      tutorial.titulo.toLowerCase().includes(consultaBusca.toLowerCase()) ||
+      tutorial.subtitulo.toLowerCase().includes(consultaBusca.toLowerCase()) ||
+      tutorial.descricao.toLowerCase().includes(consultaBusca.toLowerCase());
+    return correspondeBusca;
   });
 
   return (
@@ -57,7 +57,7 @@ export default function HomePage() {
               </div>
 
               <button
-                onClick={() => setIsFaqModalOpen(true)}
+                onClick={() => setModalFaqAberto(true)}
                 className="inline-flex items-center gap-2 bg-[#0f2942] hover:bg-[#1a385c] text-white font-extrabold text-xs px-4 py-2.5 rounded-xl shadow-sm transition-all cursor-pointer"
               >
                 <HelpCircle className="w-3.5 h-3.5 text-sky-300" />
@@ -86,8 +86,8 @@ export default function HomePage() {
                 <input
                   type="text"
                   placeholder="Buscar tutorial por nome, tema ou palavra-chave..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
+                  value={consultaBusca}
+                  onChange={(e) => setConsultaBusca(e.target.value)}
                   className="w-full pl-12 pr-4 py-3.5 bg-white text-slate-900 placeholder:text-slate-400 rounded-2xl text-sm font-medium shadow-md focus:ring-2 focus:ring-sky-500 focus:outline-none"
                 />
               </div>
@@ -104,11 +104,11 @@ export default function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {filteredTutorials.map((tutorial) => (
+            {tutoriaisFiltrados.map((tutorial) => (
               <div
                 key={tutorial.id}
                 className={`bg-white rounded-2xl overflow-hidden shadow-sm border transition-all flex flex-col justify-between ${
-                  tutorial.isAvailable
+                  tutorial.estaDisponivel
                     ? 'border-slate-200 hover:shadow-xl hover:border-[#0f2942]/40 hover:-translate-y-0.5'
                     : 'border-slate-200 opacity-80'
                 }`}
@@ -118,8 +118,8 @@ export default function HomePage() {
                     {tutorial.id === 'cadastro-avamec' ? (
                       <>
                         <img 
-                          src={SLIDE_IMAGES[2]} 
-                          alt={tutorial.title} 
+                          src={IMAGENS_SLIDES[2]} 
+                          alt={tutorial.titulo} 
                           className="absolute inset-0 w-full h-full object-cover object-top" 
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-[#0f2942]/90 via-[#0f2942]/30 to-[#0f2942]/60" />
@@ -132,25 +132,25 @@ export default function HomePage() {
 
                     <div className="flex items-center justify-between relative z-10">
                       <span className="bg-sky-600 text-white text-[10px] font-bold px-2 py-0.5 rounded tracking-wide uppercase shadow-sm">
-                        {tutorial.badge}
+                        {tutorial.selo}
                       </span>
                       <span className="bg-[#0f2942]/80 backdrop-blur-sm text-slate-200 text-[10px] font-bold px-2 py-0.5 rounded border border-white/20">
-                        {tutorial.category}
+                        {tutorial.categoria}
                       </span>
                     </div>
                   </div>
 
                   <div className="p-6 space-y-3 text-left">
                     <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 block">
-                      {tutorial.provider}
+                      {tutorial.provedor}
                     </span>
 
                     <h3 className="text-lg font-black text-[#0f2942] leading-snug">
-                      {tutorial.title}
+                      {tutorial.titulo}
                     </h3>
 
                     <p className="text-xs text-slate-600 font-medium leading-relaxed line-clamp-3">
-                      {tutorial.description}
+                      {tutorial.descricao}
                     </p>
                   </div>
                 </div>
@@ -158,18 +158,18 @@ export default function HomePage() {
                 <div className="p-6 pt-0 space-y-4">
                   <div className="flex items-center justify-between text-xs text-slate-500 pt-3 border-t border-slate-100 font-semibold">
                     <span className="flex items-center gap-1">
-                      <BookOpen className="w-3.5 h-3.5 text-[#0f2942]" /> {tutorial.stepCount} passos
+                      <BookOpen className="w-3.5 h-3.5 text-[#0f2942]" /> {tutorial.quantidadePassos} passos
                     </span>
-                    {tutorial.deadline && (
+                    {tutorial.prazoFinal && (
                       <span className="flex items-center gap-1 text-slate-700 font-bold">
-                        <Clock className="w-3.5 h-3.5 text-sky-600" />{tutorial.deadline}
+                        <Clock className="w-3.5 h-3.5 text-sky-600" />{tutorial.prazoFinal}
                       </span>
                     )}
                   </div>
 
-                  {tutorial.isAvailable ? (
+                  {tutorial.estaDisponivel ? (
                     <Link
-                      to={tutorial.route}
+                      to={tutorial.rota}
                       className="w-full flex items-center justify-center gap-2 bg-[#0f2942] hover:bg-[#1a385c] text-white font-extrabold text-xs py-3 px-4 rounded-xl shadow transition-all group"
                     >
                       <span>Acessar Guia Passo a Passo</span>
@@ -213,17 +213,17 @@ export default function HomePage() {
       </footer>
 
       {/* Modal Dúvidas Frequentes */}
-      {isFaqModalOpen && (
+      {modalFaqAberto && (
         <div 
           className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4"
-          onClick={() => setIsFaqModalOpen(false)}
+          onClick={() => setModalFaqAberto(false)}
         >
           <div 
             className="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 space-y-6 shadow-2xl border border-slate-100 text-left relative animate-in fade-in zoom-in-95 duration-200"
             onClick={(e) => e.stopPropagation()}
           >
             <button
-              onClick={() => setIsFaqModalOpen(false)}
+              onClick={() => setModalFaqAberto(false)}
               className="absolute top-4 right-4 text-slate-400 hover:text-slate-600 p-1.5 rounded-full hover:bg-slate-100 transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" />
@@ -257,12 +257,12 @@ export default function HomePage() {
               <button
                 onClick={() => {
                   navigator.clipboard.writeText('iagor.santos@nees.ufal.br');
-                  setCopiedFaqEmail(true);
-                  setTimeout(() => setCopiedFaqEmail(false), 2500);
+                  setEmailFaqCopiado(true);
+                  setTimeout(() => setEmailFaqCopiado(false), 2500);
                 }}
                 className="flex-1 flex items-center justify-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs py-3 px-4 rounded-xl border border-slate-300 transition-all cursor-pointer"
               >
-                {copiedFaqEmail ? (
+                {emailFaqCopiado ? (
                   <>
                     <Check className="w-4 h-4 text-emerald-600" />
                     <span>Copiado!</span>

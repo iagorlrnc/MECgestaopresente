@@ -1,40 +1,40 @@
 import React, { useState, useEffect } from 'react';
 import { Mail, Copy, Check, Calendar, FileCheck, Info, Building2 } from 'lucide-react';
-import { EMAIL_SEDUC, EMAIL_NEES, DEADLINE_DATE } from '../data/stepsData';
+import { EMAIL_SEDUC, EMAIL_NEES, DATA_PRAZO_FINAL } from '../data/dadosPassos';
 
-export const ImportantNotice: React.FC = () => {
-  const [copiedSeduc, setCopiedSeduc] = useState(false);
-  const [copiedNees, setCopiedNees] = useState(false);
-  const [timeLeft, setTimeLeft] = useState<{ days: number; hours: number; minutes: number }>({
-    days: 0,
-    hours: 0,
-    minutes: 0
+export const AvisoImportante: React.FC = () => {
+  const [copiadoSeduc, setCopiadoSeduc] = useState(false);
+  const [copiadoNees, setCopiadoNees] = useState(false);
+  const [tempoRestante, setTempoRestante] = useState<{ dias: number; horas: number; minutos: number }>({
+    dias: 0,
+    horas: 0,
+    minutos: 0
   });
 
   useEffect(() => {
-    const targetDate = new Date('2026-08-31T23:59:59').getTime();
+    const dataAlvo = new Date('2026-08-31T23:59:59').getTime();
 
-    const updateCountdown = () => {
-      const now = new Date().getTime();
-      const difference = targetDate - now;
+    const atualizarContagemRegressiva = () => {
+      const agora = new Date().getTime();
+      const diferenca = dataAlvo - agora;
 
-      if (difference > 0) {
-        const days = Math.floor(difference / (1000 * 60 * 60 * 24));
-        const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-        const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
-        setTimeLeft({ days, hours, minutes });
+      if (diferenca > 0) {
+        const dias = Math.floor(diferenca / (1000 * 60 * 60 * 24));
+        const horas = Math.floor((diferenca % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutos = Math.floor((diferenca % (1000 * 60 * 60)) / (1000 * 60));
+        setTempoRestante({ dias, horas, minutos });
       }
     };
 
-    updateCountdown();
-    const interval = setInterval(updateCountdown, 60000);
-    return () => clearInterval(interval);
+    atualizarContagemRegressiva();
+    const intervalo = setInterval(atualizarContagemRegressiva, 60000);
+    return () => clearInterval(intervalo);
   }, []);
 
-  const handleCopy = (email: string, setCopied: (v: boolean) => void) => {
+  const handleCopiar = (email: string, setCopiado: (v: boolean) => void) => {
     navigator.clipboard.writeText(email);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2500);
+    setCopiado(true);
+    setTimeout(() => setCopiado(false), 2500);
   };
 
   return (
@@ -66,7 +66,7 @@ export const ImportantNotice: React.FC = () => {
                 Prazo Limite de Envio:
               </span>
               <span className="font-mono font-bold text-xs text-white">
-                {timeLeft.days} dias, {timeLeft.hours}h {timeLeft.minutes}m restantes
+                {tempoRestante.dias} dias, {tempoRestante.horas}h {tempoRestante.minutos}m restantes
               </span>
             </div>
           </div>
@@ -79,7 +79,7 @@ export const ImportantNotice: React.FC = () => {
               A realização da <strong className="text-white font-extrabold">“Trilha Formativa MEC Gestão Presente - Parte 1”</strong> constitui requisito obrigatório para a concessão de acesso operacional ao Sistema Gestão Presente (SGP).
             </p>
             <p className="text-xs sm:text-sm text-slate-300 font-medium leading-relaxed">
-              Após a conclusão das atividades na plataforma AVAMEC e emissão do comprovante em PDF, envie a documentação para os endereços institucionais indicados até <strong className="text-white font-bold">{DEADLINE_DATE}</strong>.
+              Após a conclusão das atividades na plataforma AVAMEC e emissão do comprovante em PDF, envie a documentação para os endereços institucionais indicados até <strong className="text-white font-bold">{DATA_PRAZO_FINAL}</strong>.
             </p>
           </div>
 
@@ -118,10 +118,10 @@ export const ImportantNotice: React.FC = () => {
 
             <div className="flex items-center gap-2 pt-1">
               <button
-                onClick={() => handleCopy(EMAIL_SEDUC, setCopiedSeduc)}
+                onClick={() => handleCopiar(EMAIL_SEDUC, setCopiadoSeduc)}
                 className="flex-1 flex items-center justify-center gap-2 bg-[#0e243a] hover:bg-[#132c45] text-slate-200 font-bold text-xs py-2.5 px-3 rounded-xl transition-colors border border-[#264b73] cursor-pointer"
               >
-                {copiedSeduc ? (
+                {copiadoSeduc ? (
                   <>
                     <Check className="w-3.5 h-3.5 text-emerald-400" />
                     <span>Copiado</span>
@@ -162,10 +162,10 @@ export const ImportantNotice: React.FC = () => {
 
             <div className="flex items-center gap-2 pt-1">
               <button
-                onClick={() => handleCopy(EMAIL_NEES, setCopiedNees)}
+                onClick={() => handleCopiar(EMAIL_NEES, setCopiadoNees)}
                 className="flex-1 flex items-center justify-center gap-2 bg-[#0e243a] hover:bg-[#132c45] text-slate-200 font-bold text-xs py-2.5 px-3 rounded-xl transition-colors border border-[#264b73] cursor-pointer"
               >
-                {copiedNees ? (
+                {copiadoNees ? (
                   <>
                     <Check className="w-3.5 h-3.5 text-emerald-400" />
                     <span>Copiado</span>

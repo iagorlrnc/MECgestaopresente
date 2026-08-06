@@ -22,7 +22,7 @@ import img21 from './avamec/21.png';
 import img22 from './avamec/22.png';
 import img23 from './avamec/23.png';
 
-export const SLIDE_IMAGES: Record<number, string> = {
+export const IMAGENS_SLIDES: Record<number, string> = {
   1: img1,
   2: img2,
   3: img3,

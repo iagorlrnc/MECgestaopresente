@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
 import { HelpCircle, ChevronDown, ChevronUp } from 'lucide-react';
-import { FAQ_ITEMS } from '../data/stepsData';
+import { ITENS_PERGUNTAS_FREQUENTES } from '../data/dadosPassos';
 
-export const FAQSection: React.FC = () => {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
+export const SecaoPerguntasFrequentes: React.FC = () => {
+  const [indiceAberto, setIndiceAberto] = useState<number | null>(0);
 
-  const toggleFAQ = (index: number) => {
-    setOpenIndex(openIndex === index ? null : index);
+  const alternarPergunta = (indice: number) => {
+    setIndiceAberto(indiceAberto === indice ? null : indice);
   };
 
   return (
@@ -28,8 +28,8 @@ export const FAQSection: React.FC = () => {
         </div>
 
         <div className="space-y-3">
-          {FAQ_ITEMS.map((item, idx) => {
-            const isOpen = openIndex === idx;
+          {ITENS_PERGUNTAS_FREQUENTES.map((item, idx) => {
+            const estaAberto = indiceAberto === idx;
 
             return (
               <div
@@ -37,20 +37,20 @@ export const FAQSection: React.FC = () => {
                 className="border border-slate-200 rounded-2xl overflow-hidden transition-all"
               >
                 <button
-                  onClick={() => toggleFAQ(idx)}
+                  onClick={() => alternarPergunta(idx)}
                   className="w-full flex items-center justify-between p-4 text-left font-bold text-sm text-[#0f2942] hover:bg-slate-50 transition-colors cursor-pointer"
                 >
-                  <span>{item.question}</span>
-                  {isOpen ? (
+                  <span>{item.pergunta}</span>
+                  {estaAberto ? (
                     <ChevronUp className="w-4 h-4 text-[#0f2942] shrink-0" />
                   ) : (
                     <ChevronDown className="w-4 h-4 text-slate-400 shrink-0" />
                   )}
                 </button>
 
-                {isOpen && (
+                {estaAberto && (
                   <div className="p-4 text-xs text-slate-700 border-t border-slate-100 leading-relaxed bg-slate-50 font-medium">
-                    {item.answer}
+                    {item.resposta}
                   </div>
                 )}
               </div>
