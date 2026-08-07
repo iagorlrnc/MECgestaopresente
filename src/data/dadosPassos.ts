@@ -60,10 +60,10 @@ export const DADOS_PASSOS: ItemPasso[] = [
     id: 4,
     secao: 'cadastro',
     tituloSecao: 'Parte 1: Cadastro no AVAMEC',
-    titulo: 'Modal de Acesso (Login com GOV.BR)',
-    descricao: 'Na janela pop-up "Acessar", selecione a opção "Entrar com GOV.BR" para autenticar seus dados oficiais.',
+    titulo: 'Acesso com GOV.BR',
+    descricao: 'Na janela "Acessar", selecione a opção "Entrar com GOV.BR" para autenticar seus dados oficiais.',
     detalhes: [
-      'A autenticação via GOV.BR garante a validação rápida dos seus dados de servidor.',
+      'A autenticação via GOV.BR garante a validação rápida dos seus dados.',
       'Você também pode usar seu e-mail/CPF e senha caso já possua cadastro direto no AVAMEC.'
     ],
     numeroSlide: 5,
@@ -201,7 +201,7 @@ export const DADOS_PASSOS: ItemPasso[] = [
     titulo: 'Clicar no Botão "Inscrever"',
     descricao: 'Na página de informações do curso, clique no botão azul "Inscrever" para abrir o seletor de turmas abertas.',
     detalhes: [
-      'Como você já está autenticado, o sistema exibirá o modal com a lista de turmas com vagas.'
+      'Como você já está autenticado, o sistema exibirá a lista de turmas com vagas.'
     ],
     numeroSlide: 16,
     tipoImagem: 'slide_16'
@@ -211,7 +211,7 @@ export const DADOS_PASSOS: ItemPasso[] = [
     secao: 'matricula',
     tituloSecao: 'Parte 2: Matrícula no Curso',
     titulo: 'Selecionar a Turma e Confirmar Inscrição',
-    descricao: 'No modal "Realizar inscrição no curso", marque uma turma com vagas disponíveis (ex: turma 1 001) e clique em "Confirmar inscrição".',
+    descricao: 'Na aba "Realizar inscrição no curso", marque uma turma com vagas disponíveis (ex: turma 1 001) e clique em "Confirmar inscrição".',
     detalhes: [
       'Caso a turma 1 001 esteja cheia, escolha a próxima turma disponível (turma 1 002, etc.).',
       'O conteúdo e o certificado emitido são exatamente os mesmos em qualquer turma.'
